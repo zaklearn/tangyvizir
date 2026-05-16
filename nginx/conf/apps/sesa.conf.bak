@@ -1,0 +1,29 @@
+location /sesa {
+    alias /var/www/streamlit/sesa;
+    index index.html;
+    try_files $uri $uri/ /sesa/index.html;
+}
+
+location /sesa/api/ {
+    proxy_pass http://sesa_backend:8000/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    client_max_body_size 50M;
+}
+
+location /sesa/health {
+    proxy_pass http://sesa_backend:8000/health;
+}
+
+location /sesa/webhook/whatsapp {
+    proxy_pass http://sesa_whatsapp:7007/webhook/whatsapp;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+}
+
+location /.well-known/ {
+    root /var/www/streamlit;
+    allow all;
+    autoindex on;
+    default_type text/plain;
+}

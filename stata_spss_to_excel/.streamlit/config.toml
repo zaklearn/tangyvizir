@@ -1,0 +1,57 @@
+# .streamlit/config.toml
+# Configuration Streamlit pour Stata/SPSS to Excel Converter v2.0
+
+[theme]
+# Thème personnalisé professionnel
+primaryColor = "#4CAF50"           # Vert pour les boutons principaux
+backgroundColor = "#FFFFFF"        # Fond blanc
+secondaryBackgroundColor = "#F5F5F5"  # Fond gris clair pour sidebar
+textColor = "#262730"              # Texte foncé
+font = "sans serif"
+
+[server]
+# Configuration serveur
+port = 8501                        # Port par défaut
+address = "localhost"              # Adresse (0.0.0.0 pour production)
+headless = false                   # true pour production
+maxUploadSize = 1000              # Taille max upload en MB (1GB)
+maxMessageSize = 1000             # Taille max message en MB
+enableXsrfProtection = true       # Protection XSRF
+enableCORS = false                # CORS (true si API externe)
+enableWebsocketCompression = true # Compression websocket
+
+[browser]
+# Configuration navigateur
+gatherUsageStats = false          # Désactiver télémétrie
+serverAddress = "localhost"
+serverPort = 8501
+
+[runner]
+# Configuration du runner
+magicEnabled = true               # Activer hot-reload
+installTracer = false             # Désactiver tracer en prod
+fixMatplotlibCache = true        # Fix cache matplotlib
+
+[client]
+# Configuration client
+caching = true                    # Activer cache
+displayEnabled = true
+showErrorDetails = true           # Afficher détails erreurs
+
+[logger]
+# Configuration logs
+level = "info"                    # Niveau de log (debug/info/warning/error)
+messageFormat = "%(asctime)s %(levelname)s: %(message)s"
+
+[deprecation]
+# Gestion des dépréciations
+showfileUploaderEncoding = false  # Masquer avertissement encoding
+showImageFormat = false           # Masquer avertissement format image
+showPyplotGlobalUse = false      # Masquer avertissement pyplot
+
+# Performance optimizations
+[cache]
+# Configuration du cache
+persist = true                    # Persister le cache
+ttl = 3600                       # TTL en secondes (1 heure)
+maxEntries = 50                  # Nombre max d'entrées en cache

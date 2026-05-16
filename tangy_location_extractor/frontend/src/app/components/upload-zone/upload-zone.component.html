@@ -1,0 +1,44 @@
+<input
+  #fileInput
+  type="file"
+  class="upload-zone__input"
+  accept=".pdf,.jpg,.jpeg,.png,.webp,.docx,.xlsx,application/pdf,image/jpeg,image/png,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  (change)="onFileInputChange($event)"
+/>
+
+<div class="upload-zone__lang">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="upload-zone__field">
+    <mat-label>{{ 'LANG_SELECT' | translate }}</mat-label>
+    <mat-select [formControl]="languageControl">
+      <mat-option value="auto">{{ 'LANG_AUTO' | translate }}</mat-option>
+      <mat-option value="fr">{{ 'LANG_FR' | translate }}</mat-option>
+      <mat-option value="ar">{{ 'LANG_AR' | translate }}</mat-option>
+      <mat-option value="en">{{ 'LANG_EN' | translate }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<div
+  class="upload-zone"
+  role="button"
+  tabindex="0"
+  [class.upload-zone--drag]="isDragging()"
+  [class.upload-zone--processing]="isProcessing"
+  (click)="onZoneClick($event)"
+  (keydown.enter)="fileInput.click()"
+  (keydown.space)="$event.preventDefault(); fileInput.click()"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  @if (isProcessing) {
+    <div class="upload-zone__overlay" (click)="$event.stopPropagation()">
+      <mat-spinner diameter="44" color="primary"></mat-spinner>
+      <span class="upload-zone__processing-text">{{ 'UPLOAD_PROCESSING' | translate }}</span>
+    </div>
+  }
+
+  <mat-icon class="upload-zone__icon" aria-hidden="true">cloud_upload</mat-icon>
+  <p class="upload-zone__title">{{ 'UPLOAD_TITLE' | translate }}</p>
+  <p class="upload-zone__hint">{{ 'UPLOAD_HINT' | translate }}</p>
+</div>

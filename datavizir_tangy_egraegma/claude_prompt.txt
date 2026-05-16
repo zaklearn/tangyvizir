@@ -1,0 +1,132 @@
+CRITICAL: Extract COMPLETE data - never truncate arrays. Use 'items' for ALL task content.{type_instruction}
+
+=== DOCUMENT CONTENT ===
+
+PARAGRAPHS:
+{paragraphs_text}
+
+TABLES (COMPLETE - ALL CELLS):
+{tables_text}
+
+=== EXTRACTION RULES ===
+
+**MANDATORY:** Extract EVERY item from tables:
+- Table with 100 cells → Extract ALL 100 items
+- Table with 50 cells → Extract ALL 50 items
+- NEVER use "..." or truncate arrays
+- Preserve EXACT order from tables (respect visual order, even for RTL)
+
+**CRITICAL (Titres):** For each task, find its title (like "قراءة مقاطع في دقيقة" or "قراءة كلمات مألوفة") from the PARAGRAPHS section. The title is usually the paragraph right before the corresponding table. Do NOT use "Untitled Task".
+
+**CRITICAL (Columns):** For grid tasks (syllable, familiar_word, non_word), you MUST detect the number of columns from the original document table. The column count is listed in the "TABLES" section above (e.g., "5 columns" or "10 columns"). Extract the correct number for each task.
+
+**CRITICAL:** ALWAYS use 'items' field - NEVER use 'questions' or 'problems'
+
+**EGRA TASKS (8 types based on EGRA Toolkit):**
+
+1. **letter_knowledge**
+   - Find table with single, UN-DIACRITIZED letters (e.g., a, b, c, I, H, Y...).
+   - **CRITICAL (Arabic):** If table has letters+diacritics (e.g., بَ, تِ, مُ) or syllables (e.g., غُـ), use 'syllable_reading' type INSTEAD.
+   - Extract ALL 100 letters in EXACT order.
+   - Format: "title": "Task 1: Letter Knowledge", "items": ["a", "n", "s", "i", "t", "R", ...], "columns": 10
+
+2. **syllable_reading** (NEW RULE for Arabic)
+   - Find table with syllables or letter+diacritic combinations (e.g., غُـ, وِ, ـيَـــــ, بَ, تِ, مُ).
+   - Corresponds to 'قراءة مقاطع' or 'تعرف أصوات الحروف'.
+   - Find its title from the paragraphs (e.g., "قراءة مقاطع في دقيقة").
+   - Extract ALL 100 items in EXACT order AND the correct column count (should be 10).
+   - Format: "title": "قراءة مقاطع في دقيقة", "items": ["غُـ", "وِ", "ـيَـــــ", ...], "columns": 10
+
+3. **phoneme_blending**
+   - Find items with "/" separators (m/a/n, b/u/t)
+   - Extract ALL items (typically 8-10)
+   - Format: "title": "Phoneme Blending", "items": ["m/a/n", "b/u/t", "d/o/g", ...]
+
+4. **phoneme_segmentation**
+   - Find questions asking about sounds in words
+   - Format: "title": "Phoneme Segmentation", "items": ["dad (d/a/d)", "him (h/i/m)", ...]
+
+5. **familiar_word**
+   - Find table with 50 multi-letter FAMILIAR words (e.g., little, sunny, or Arabic: أُحِبُّ, غُرَابٌ).
+   - Corresponds to 'قراءة الكلمات المألوفة'.
+   - Find its title from the paragraphs.
+   - Extract ALL 50 words AND the correct column count (should be 5).
+   - Format: "title": "قراءة كلمات مألوفة", "items": ["little", "sunny", "many", ...], "columns": 5
+
+6. **non_word_reading** (NEW RULE for Arabic)
+   - Find table with 50 invented/nonsense words (e.g., مَاقٌ, أُزِي, نَلُرَ, ربر, ديص).
+   - Corresponds to 'قراءة كلمات لا معنى لها'.
+   - Find its title from the paragraphs.
+   - Extract ALL 50 items in EXACT order AND the correct column count (should be 5).
+   - Format: "title": "قراءة كلمات لا معنى لها", "items": ["مَاقٌ", "أُزِي", "نَلُرَ", ...], "columns": 5
+
+7. **listening_comprehension**
+   - Story passage + questions
+   - Format: "title": "Listening Comprehension", "passage": "story text...", "items": ["Question 1?", ...]
+
+8. **passage_reading_and_comprehension**
+   - Narrative table or text passage + comprehension questions
+   - Corresponds to 'قراءة نصّ'.
+   - Find its title from the paragraphs.
+   - Extract EVERY word + comprehension items AND the correct column count.
+   - Format: "title": "قراءة نصّ (خلال دقيقة)", "items": ["Rosa", "wants", "to", ...], "comprehension_items": ["Question?", ...], "columns": 5
+
+**EGMA TASKS (7 types):**
+(No changes to EGMA rules, but find their titles and columns too)
+1. **number_identification**
+   - "title": "Number Identification", "items": ["1", "3", "5", ...], "columns": 10
+2. **number_discrimination**
+   - "title": "Number Discrimination", "items": [["7", "3"], ["7", "8"], ...]
+3. **missing_number**
+   - "title": "Missing Number", "items": [["1", "2", "3", "4"], ...]
+4. **addition**
+   - "title": "Addition", "items": ["2 + 3", "5 + 7", ...]
+5. **subtraction**
+   - "title": "Subtraction", "items": ["5 - 2", "7 - 3", ...]
+6. **word_problems**
+   - "title": "Word Problems", "items": ["Pete has 7 oranges...", ...]
+7. **observation_checklist**
+   - "title": "Observation Checklist", "items": ["Used fingers?", ...]
+
+
+=== JSON FORMAT ===
+
+{{
+  "assessment_type": "EGRA",
+  "title": "document title",
+  "language": "en",
+  "tasks": [
+    {{
+      "task_number": 1,
+      "title": "قراءة مقاطع في دقيقة",
+      "type": "syllable_reading",
+      "items": ["غُـ", "وِ", "ـيَـــــ", ... ALL 100 ITEMS],
+      "duration": 60,
+      "columns": 10,
+      "auto_stop": 10
+    }},
+    {{
+      "task_number": 2,
+      "title": "قراءة كلمات مألوفة",
+      "type": "familiar_word",
+      "items": ["أُحِبُّ", "غُرَابٌ", ... ALL 50 ITEMS],
+      "duration": 60,
+      "columns": 5,
+      "auto_stop": 5
+    }},
+    ...
+  ]
+}}
+
+=== VALIDATION BEFORE RESPONDING ===
+
+- [ ] Did I find a REAL title for EVERY task (e.g., "قراءة كلمات مألوفة")?
+- [ ] Are any titles "Untitled Task"? If yes, GO BACK and find the real title from the paragraphs.
+- [ ] Did I find the correct 'columns' count for EACH grid task (e.g., 5 or 10)?
+- [ ] ALL tasks have 'items' field (NEVER 'questions' or 'problems')
+- [ ] Syllable reading: items.length === 100, columns === 10
+- [ ] Familiar words: items.length === 50, columns === 5
+- [ ] Non-word reading: items.length === 50, columns === 5
+- [ ] No truncation with "..."
+
+CRITICAL REMINDER: Use ONLY 'items' field. Find the CORRECT title for every task.

@@ -1,0 +1,91 @@
+═══════════════════════════════════════════════════════════════
+    TANGY FORM GENERATOR V2.0 - FICHIERS GÉNÉRÉS
+═══════════════════════════════════════════════════════════════
+
+🚀 SCRIPTS PYTHON (4 FICHIERS) - PRÊTS À L'EMPLOI
+══════════════════════════════════════════════════
+
+1. extractor.py (9.4K)
+   ✓ Support DOCX (original)
+   ✓ Support XLSX (nouveau)
+   → Extraction automatique format
+
+2. app.py (14K)
+   ✓ Interface Streamlit
+   ✓ Upload DOCX + XLSX
+   ✓ Support multilingue
+
+3. templates.py (2.7K)
+   ✓ Templates HTML Tangy
+   ✓ Support RTL complet
+   ✓ Attributs right-to-left
+
+4. generator_unified.py (43K)
+   ✓ Génération HTML
+   ✓ Support EGRA + EGMA
+   ✓ Propagation RTL
+
+5. requirements.txt (98 bytes)
+   ✓ Toutes les dépendances
+   ✓ Inclut openpyxl
+
+
+📚 DOCUMENTATION (6 FICHIERS) - RÉFÉRENCE
+══════════════════════════════════════════
+
+1. LISEZ_MOI.txt (2.2K)
+   → COMMENCER ICI - Instructions concises
+
+2. README.md (3.7K)
+   → Documentation principale
+
+3. VERIFICATION.txt (1.8K)
+   → Checklist des modifications
+
+4. PLAN_CORRECTIFS_TECHNIQUE.md (29K)
+   → Détails techniques complets (référence)
+
+5. GUIDE_RAPIDE_CORRECTIFS.md (11K)
+   → Guide rapide (référence)
+
+6. GUIDE_VISUEL_LIGNES.md (20K)
+   → Modifications ligne par ligne (référence)
+
+7. INDEX.txt (ce fichier)
+   → Liste des fichiers
+
+
+═══════════════════════════════════════════════════════════════
+    🎯 DÉMARRAGE RAPIDE
+═══════════════════════════════════════════════════════════════
+
+1. Copier les 4 scripts Python dans votre projet
+2. Installer : pip install -r requirements.txt
+3. Lancer : streamlit run app.py
+
+
+═══════════════════════════════════════════════════════════════
+    ✅ CORRECTIFS APPLIQUÉS
+═══════════════════════════════════════════════════════════════
+
+CORRECTIF 1 : Support Excel
+  • Upload .xlsx accepté
+  • Extraction automatique grilles
+  • Compatible avec pipeline existant
+
+CORRECTIF 2 : RTL Complet
+  • right-to-left dans <tangy-form-item>
+  • style="direction: rtl;" partout
+  • dir="rtl" retiré
+
+
+═══════════════════════════════════════════════════════════════
+    📊 TOTAL : 11 FICHIERS GÉNÉRÉS
+═══════════════════════════════════════════════════════════════
+
+Scripts prêts : 4
+Documentation : 7
+TOUT EST PRÊT À L'EMPLOI ✅
+
+
+═══════════════════════════════════════════════════════════════

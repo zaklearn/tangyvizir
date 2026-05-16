@@ -1,0 +1,14 @@
+# Requirements for Stata/SPSS to Excel Converter v2.0
+# Python 3.8+ required
+
+# Core dependencies
+streamlit>=1.32.0
+pandas>=2.0.0
+numpy>=1.24.0
+xlsxwriter>=3.1.0
+pyreadstat>=1.2.5
+
+# Optional optimizations (uncomment if needed)
+# openpyxl>=3.1.0  # Alternative Excel engine
+# fastparquet>=0.8.0  # For Parquet export (future feature)
+# python-dotenv>=1.0.0  # For environment configuration

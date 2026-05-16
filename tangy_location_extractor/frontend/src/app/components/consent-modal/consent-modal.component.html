@@ -1,0 +1,32 @@
+<h2 mat-dialog-title class="tle-consent__title">
+  <mat-icon class="tle-consent__title-icon" aria-hidden="true">privacy_tip</mat-icon>
+  <span>{{ 'CONSENT_TITLE' | translate }}</span>
+</h2>
+
+<mat-dialog-content class="tle-consent__body">
+  <p class="tle-consent__text">{{ 'CONSENT_TEXT' | translate }}</p>
+
+  <mat-checkbox
+    class="tle-consent__checkbox"
+    [checked]="agreed()"
+    (change)="toggleAgreed($event.checked)"
+  >
+    {{ 'CONSENT_CHECKBOX' | translate }}
+  </mat-checkbox>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="tle-consent__actions">
+  <button mat-button type="button" class="tle-btn-accent" (click)="decline()">
+    {{ 'CONSENT_DECLINE' | translate }}
+  </button>
+  <button
+    mat-flat-button
+    type="button"
+    color="primary"
+    class="tle-btn-proceed"
+    [disabled]="!agreed()"
+    (click)="proceed()"
+  >
+    {{ 'CONSENT_PROCEED' | translate }}
+  </button>
+</mat-dialog-actions>

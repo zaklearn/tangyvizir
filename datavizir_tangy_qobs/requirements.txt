@@ -1,0 +1,15 @@
+# Datavizir TangyQOBS Converter v2.2
+# Requirements for Docker deployment
+
+# Core
+streamlit>=1.28.0
+python-docx>=0.8.11
+openpyxl>=3.1.2
+pandas>=2.0.0
+
+# AI Analyzers (optional - fallback works without)
+anthropic>=0.18.0
+google-generativeai>=0.3.0
+
+# Utilities
+python-dateutil>=2.8.2

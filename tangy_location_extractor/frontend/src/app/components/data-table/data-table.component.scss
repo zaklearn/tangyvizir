@@ -1,0 +1,99 @@
+:host {
+  display: block;
+}
+
+.unreadable-banner {
+  margin-bottom: 1rem;
+  border-color: #ffb74d;
+  background: #fff8e1;
+}
+
+.unreadable-banner__content {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0 !important;
+  font-size: 0.95rem;
+  color: #4a4a4a;
+}
+
+.unreadable-banner__icon {
+  flex-shrink: 0;
+  color: #f57c00;
+  font-size: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.data-table__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.tle-btn-primary {
+  background-color: #e87722 !important;
+  color: #fff !important;
+}
+
+.data-table__scroll {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+
+.data-table__mat {
+  width: 100%;
+  min-width: 720px;
+}
+
+.data-table__mat .mat-mdc-header-row {
+  background: #e87722;
+}
+
+.data-table__mat .mat-mdc-header-cell {
+  color: #fff;
+  font-weight: 600;
+}
+
+.data-table__mat .mat-sort-header-arrow {
+  color: #fff !important;
+}
+
+.data-table__mat .mat-mdc-cell {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cell-unreadable {
+  background: #fff3cd;
+}
+
+.cell-unreadable__mark {
+  margin-inline-end: 0.25rem;
+}
+
+:host([dir='rtl']) .data-table__actions {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+:host([dir='rtl']) .unreadable-banner__content {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+:host([dir='rtl']) .data-table__mat {
+  direction: rtl;
+}
+
+:host([dir='rtl']) .cell-unreadable__mark {
+  margin-inline-end: 0;
+  margin-inline-start: 0.25rem;
+}
+
+mat-paginator {
+  margin-top: 0.5rem;
+}

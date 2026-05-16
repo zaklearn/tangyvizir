@@ -1,0 +1,63 @@
+<div class="app-shell">
+  <mat-toolbar color="primary" class="app-toolbar">
+    <mat-icon class="app-toolbar__brand" aria-hidden="true">place</mat-icon>
+    <span class="app-toolbar__title">{{ 'APP_TITLE' | translate }}</span>
+    <span class="app-toolbar__spacer"></span>
+    <mat-form-field
+      appearance="fill"
+      subscriptSizing="dynamic"
+      class="app-toolbar__lang"
+    >
+      <mat-select
+        [value]="currentLang"
+        (selectionChange)="setLang($event.value)"
+        [attr.aria-label]="'LANG_SELECT' | translate"
+      >
+        <mat-option value="fr">{{ 'LANG_FR' | translate }}</mat-option>
+        <mat-option value="ar">{{ 'LANG_AR' | translate }}</mat-option>
+        <mat-option value="en">{{ 'LANG_EN' | translate }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </mat-toolbar>
+
+  @if (consentReady) {
+    <main class="app-main" [attr.dir]="currentDir">
+      <div class="app-main__inner">
+        <ng-container *ngIf="state === 'idle' || state === 'error'">
+          <app-upload-zone
+            [isProcessing]="processing"
+            (fileSelected)="onFileSelected($event)"
+          />
+        </ng-container>
+        <ng-container *ngIf="state === 'error'">
+          <div class="app-error">
+            <mat-icon color="warn">error_outline</mat-icon>
+            <p>{{ 'ERROR_EXTRACTION' | translate }}</p>
+            <button mat-stroked-button (click)="onResetRequested()">
+              {{ 'BTN_RESET' | translate }}
+            </button>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="state === 'results'">
+          <app-data-table
+            [extractionResult]="extractionResult"
+            (resetRequested)="onResetRequested()"
+          />
+        </ng-container>
+      </div>
+    </main>
+  }
+
+  <footer class="app-footer">
+    <p class="app-footer__text">
+      Traitement des données conforme au RGPD (usage interne / professionnel).
+      <a
+        class="app-footer__link"
+        href="https://hbnfactory.site/privacy"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Politique de confidentialité</a
+      >
+    </p>
+  </footer>
+</div>

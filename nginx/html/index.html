@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataVizir Platform - Educational Data Analytics</title>
+    <style>
+        /* Réinitialisation et configuration de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f8f8f8; /* Fond gris très clair */
+            color: #333; /* Texte principal sombre */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+        
+        /* Sélecteur de langue */
+        .lang-selector {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+        
+        .lang-selector button {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.3s ease;
+        }
+        
+        .lang-selector button:hover,
+        .lang-selector button.active {
+            color: #000;
+            text-decoration: underline;
+        }
+        
+        /* En-tête */
+        header {
+            background: #ffffff;
+            padding: 3rem 1.5rem;
+            border-bottom: 1px solid #eeeeee;
+            text-align: center;
+            position: relative;
+        }
+        .header-logo {
+            height: 60px; /* Ajustez la taille au besoin */
+            width: auto;
+            margin-bottom: 1rem; /* Espace entre le logo et le titre */
+        }
+        
+        h1 {
+            color: #000000;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: #666666;
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+        
+        /* Contenu principal */
+        .container {
+            max-width: 1400px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+            flex-grow: 1;
+            width: 100%;
+        }
+        
+        /* Section de bienvenue */
+        .welcome-section {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        
+        .welcome-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+        
+        .welcome-section p {
+            color: #555;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto 1rem auto;
+        }
+        
+        /* Sections des applications */
+        .app-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            color: #000;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        /* Grille des applications */
+        .apps-grid {
+            display: grid;
+            /* Fait une grille responsive : 1, 2, 3 ou plus par ligne selon la place */
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        /* Cartes d'application */
+        .app-card {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            display: flex;
+            flex-direction: column; /* Permet au bouton de rester en bas */
+        }
+        
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+        }
+        
+        .app-card h3 {
+            color: #000;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .app-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1; /* Pousse le bouton en bas */
+        }
+        
+        /* Bouton d'accès */
+        .app-card a {
+            display: block;
+            background: #333333;
+            color: #ffffff;
+            padding: 0.8rem 1.8rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+        
+        .app-card a:hover {
+            background: #000000;
+        }
+        
+        /* Badges (Noir pour "Nouveau" au lieu de rouge) */
+        .badge {
+            display: inline-block;
+            background: #888; /* Badge normal gris */
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .badge.new {
+            background: #000; /* Badge "nouveau" en noir */
+        }
+        
+        /* Pied de page */
+        footer {
+            background: #333333;
+            color: #cccccc;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: auto;
+        }
+        
+        footer p {
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .subtitle { font-size: 1rem; }
+            .welcome-section { padding: 1.5rem; }
+            .apps-grid { grid-template-columns: 1fr; } /* Une colonne sur mobile */
+            .lang-selector {
+                position: static;
+                margin-bottom: 1rem;
+            }
+            header { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lang-selector">
+        <button id="lang-fr" class="active" onclick="changeLanguage('fr')">FR</button>
+        <span>|</span>
+        <button id="lang-en" onclick="changeLanguage('en')">EN</button>
+    </div>
+
+    <header>
+        <img src="logo.png" alt="DataVizir Logo" class="header-logo">
+        <h1 data-lang="title">DataVizir Platform</h1>
+        <p class="subtitle" data-lang="subtitle">Plateforme Intégrée d'Analyse de Données Éducatives</p>
+    </header>
+
+    <main class="container">
+        
+        <div class="welcome-section">
+            <h2 data-lang="welcomeTitle">Bienvenue sur DataVizir</h2>
+            <p data-lang="welcomeP1">
+                <strong>DataVizir</strong> est une plateforme complète dédiée à l'analyse et la visualisation 
+                des données éducatives. Notre suite d'outils vous permet d'analyser les performances des élèves, 
+                de générer des évaluations standardisées et de comprendre les facteurs contextuels influençant 
+                l'apprentissage.
+            </p>
+            <p data-lang="welcomeP2">
+                Que vous soyez enseignant, chercheur en éducation, ou décideur politique, nos outils vous 
+                aident à prendre des décisions éclairées basées sur des données probantes.
+            </p>
+        </div>
+                <div class="app-section">
+            <h2 class="section-title" data-lang="section8Title">📊 Applications d'Analyse de Données echantillon</h2>
+            <div class="apps-grid">
+                
+                <div class="app-card">
+                    <h3 data-lang="app8Title">Datavizir Sample</h3>
+                    <p data-lang="app8Desc">
+                        Datavizir Sample est une plateforme complète d'échantillonnage (PPS) et d'analyse statistique pondérée pour les évaluations éducatives (EGRA/EGMA). Conforme aux standards UNESCO/PASEC, elle automatise le traitement des données, de la stratification jusqu'au reporting final.
+                    </p>
+                    <a href="/datavizir_sample/" target="_blank" rel="noopener noreferrer" data-lang="app8Button">Accéder à l'application →</a>
+                </div>
+
+                
+            </div>
+        </div>
+        <div class="app-section">
+            <h2 class="section-title" data-lang="section1Title">📊 Applications d'Analyse de Données</h2>
+            <div class="apps-grid">
+                
+                <div class="app-card">
+                    <h3 data-lang="app1Title">EGRA/EGMA DataVizir</h3>
+                    <p data-lang="app1Desc">
+                        Analysez les résultats des évaluations EGRA (Early Grade Reading Assessment) et 
+                        EGMA (Early Grade Mathematics Assessment) avec des visualisations interactives 
+                        et des statistiques détaillées.
+                    </p>
+                    <a href="/egra/" target="_blank" rel="noopener noreferrer" data-lang="app1Button">Accéder à l'application →</a>
+                </div>
+
+                <div class="app-card">
+                    <h3 data-lang="app2Title">PupilCard DataVizir</h3>
+                    <p data-lang="app2Desc">
+                        Gérez et analysez les fiches élèves avec un système complet de suivi des 
+                        performances individuelles et de génération de rapports personnalisés.
+                    </p>
+                    <a href="/pupilcard/" target="_blank" rel="noopener noreferrer" data-lang="app2Button">Accéder à l'application →</a>
+                </div>
+
+                <div class="app-card">
+                    <h3 data-lang="app3Title">Contextual DataVizir (EduInsight)</h3>
+                    <p data-lang="app3Desc">
+                        Explorez l'impact des facteurs contextuels (environnement scolaire, langue, 
+                        genre, statut socio-économique) sur les performances des élèves avec des 
+                        analyses approfondies.
+                    </p>
+                    <a href="/contextual/" target="_blank" rel="noopener noreferrer" data-lang="app3Button">Accéder à l'application →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="app-section">
+            <h2 class="section-title" data-lang="section2Title">🚀 Générateurs de Formulaires Tangy</h2>
+            <div class="apps-grid">
+                
+                <div class="app-card">
+                    <h3>
+                        <span data-lang="app4Title">Tangy Form EGRA/EGMA Generator</span>
+                        <span class="badge new" data-lang="badgeNew">NOUVEAU</span>
+                    </h3>
+                    <p data-lang="app4Desc">
+                        Créez rapidement des formulaires d'évaluation EGRA et EGMA personnalisés 
+                        pour Tangy. Générez des évaluations standardisées adaptées à votre contexte 
+                        avec export direct vers la plateforme Tangy.
+                    </p>
+                    <a href="/tangy-egra/" target="_blank" rel="noopener noreferrer" data-lang="app4Button">Créer des formulaires EGRA/EGMA →</a>
+                </div>
+
+                <div class="app-card">
+                    <h3>
+                        <span data-lang="app5Title">Tangy Form Questionnaires/OBS</span>
+                        <span class="badge new" data-lang="badgeNew">NOUVEAU</span>
+                    </h3>
+                    <p data-lang="app5Desc">
+                        Développez des questionnaires contextuels et des grilles d'observation 
+                        pour Tangy. Parfait pour créer des outils de collecte de données 
+                        complémentaires aux évaluations académiques.
+                    </p>
+                    <a href="/tangy_qobs_app/" target="_blank" rel="noopener noreferrer" data-lang="app5Button">Créer des questionnaires →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="app-section">
+            <h2 class="section-title" data-lang="section3Title">🛠️ Utilitaires de Données Avancés</h2>
+            <div class="apps-grid">
+                
+                <div class="app-card">
+                    <h3>
+                        <span data-lang="app6Title">Convertisseur Stata/SPSS vers Excel</span>
+                        <span class="badge new" data-lang="badgeNew">NOUVEAU</span>
+                    </h3>
+                    <p data-lang="app6Desc">
+                        Convertissez vos fichiers Stata (.dta) et SPSS (.sav) vers Excel (.xlsx) en 
+                        préservant toutes les métadonnées et labels. Inclut un export enrichi avec 
+                        statistiques et nettoyage automatique des données.
+                    </p>
+                    <a href="/converter/" target="_blank" rel="noopener noreferrer" data-lang="app6Button">Accéder au convertisseur →</a>
+                </div>
+
+                <div class="app-card">
+                    <h3>
+                        <span data-lang="app7Title">Générateur de Labels Tangerine vers Stata</span>
+                        <span class="badge new" data-lang="badgeNew">NOUVEAU</span>
+                    </h3>
+                    <p data-lang="app7Desc">
+                        Transformez les métadonnées Tangerine en commandes de labels Stata (.do). 
+                        Interface moderne pour générer automatiquement les labels de variables et 
+                        de valeurs depuis vos configurations Tangerine.
+                    </p>
+                    <a href="/generator_dofile/" target="_blank" rel="noopener noreferrer" data-lang="app7Button">Générer des Do-files →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p data-lang="footerCredits">
+            © 2024-2025 Datavizir Analytics.
+            <span data-lang="footerDesign">Conçu par</span> <a href="https://bendatainsights.cloud" target="_blank" rel="noopener noreferrer">Zakaria Benhoumad</a> | 
+            <span data-lang="footerManaged">Géré par</span> <a href="https://meridie.org" target="_blank" rel="noopener noreferrer">ONG Meridie</a>.
+        </p>
+        <p>
+            <a href="mailto:contact@bendatainsights.cloud" data-lang="footerContact">Contact</a> | 
+            <a href="/documentation" data-lang="footerDoc">Documentation</a> | 
+            <a href="/api" data-lang="footerAPI">API</a>
+        </p>
+    </footer>
+
+    <script>
+        const translations = {
+            'fr': {
+                'title': '🎯 DataVizir Platform',
+                'subtitle': "Plateforme Intégrée d'Analyse de Données Éducatives",
+                'welcomeTitle': 'Bienvenue sur DataVizir',
+                'welcomeP1': "<strong>DataVizir</strong> est une plateforme complète dédiée à l'analyse et la visualisation des données éducatives. Notre suite d'outils vous permet d'analyser les performances des élèves, de générer des évaluations standardisées et de comprendre les facteurs contextuels influençant l'apprentissage.",
+                'welcomeP2': "Que vous soyez enseignant, chercheur en éducation, ou décideur politique, nos outils vous aident à prendre des décisions éclairées basées sur des données probantes.",
+                'section1Title': "📊 Applications d'Analyse de Données",
+                'app1Title': 'EGRA/EGMA DataVizir',
+                'app1Desc': "Analysez les résultats des évaluations EGRA (Early Grade Reading Assessment) et EGMA (Early Grade Mathematics Assessment) avec des visualisations interactives et des statistiques détaillées.",
+                'app1Button': "Accéder à l'application →",
+                'app2Title': 'PupilCard DataVizir',
+                'app2Desc': "Gérez et analysez les fiches élèves avec un système complet de suivi des performances individuelles et de génération de rapports personnalisés.",
+                'app2Button': "Accéder à l'application →",
+                'app3Title': 'Contextual DataVizir (EduInsight)',
+                'app3Desc': "Explorez l'impact des facteurs contextuels (environnement scolaire, langue, genre, statut socio-économique) sur les performances des élèves avec des analyses approfondies.",
+                'app3Button': "Accéder à l'application →",
+                'section2Title': '🚀 Générateurs de Formulaires Tangy',
+                'app4Title': 'Tangy Form EGRA/EGMA Generator',
+                'app4Desc': "Créez rapidement des formulaires d'évaluation EGRA et EGMA personnalisés pour Tangy. Générez des évaluations standardisées adaptées à votre contexte avec export direct vers la plateforme Tangy.",
+                'app4Button': 'Créer des formulaires EGRA/EGMA →',
+                'app5Title': 'Tangy Form Questionnaires/OBS',
+                'app5Desc': "Développez des questionnaires contextuels et des grilles d'observation pour Tangy. Parfait pour créer des outils de collecte de données complémentaires aux évaluations académiques.",
+                'app5Button': 'Créer des questionnaires →',
+                /* NOUVELLES TRADUCTIONS FR */
+                'section3Title': '🛠️ Utilitaires de Données Avancés',
+                'app6Title': 'Convertisseur Stata/SPSS vers Excel',
+                'app6Desc': "Convertissez vos fichiers Stata (.dta) et SPSS (.sav) vers Excel (.xlsx) en préservant toutes les métadonnées et labels. Inclut un export enrichi avec statistiques et nettoyage automatique.",
+                'app6Button': "Accéder au convertisseur →",
+                'app7Title': 'Générateur de Labels Tangerine vers Stata',
+                'app7Desc': "Transformez les métadonnées Tangerine en commandes de labels Stata (.do). Interface moderne pour générer automatiquement les labels de variables et de valeurs.",
+                'app7Button': "Générer des Do-files →",
+                'section8Title':"Applications d'Analyse de Données echantillon",
+                'app8Title': 'Datavizir Sample',
+                'app8Desc': "La solution de référence pour l'échantillonnage et l'analyse des évaluations scolaires (EGRA/EGMA). Alliant rigueur statistique (PPS, poids) et simplicité d'usage pour transformer vos données brutes en rapports exploitables.",
+                'app8Button': "Accéder à l'application →",
+                /* FIN NOUVELLES TRADUCTIONS */
+                'badgeNew': 'NOUVEAU',
+                'footerCredits': "© 2024-2025 Datavizir Analytics.",
+                'footerDesign': "Conçu par",
+                'footerManaged': "Géré par",
+                'footerContact': 'Contact',
+                'footerDoc': 'Documentation',
+                'footerAPI': 'API'
+            },
+            'en': {
+                'title': '🎯 DataVizir Platform',
+                'subtitle': 'Integrated Educational Data Analytics Platform',
+                'welcomeTitle': 'Welcome to DataVizir',
+                'welcomeP1': "<strong>DataVizir</strong> is a comprehensive platform dedicated to the analysis and visualization of educational data. Our suite of tools allows you to analyze student performance, generate standardized assessments, and understand contextual factors influencing learning.",
+                'welcomeP2': "Whether you are a teacher, education researcher, or policymaker, our tools help you make informed, evidence-based decisions.",
+                'section1Title': '📊 Data Analysis Applications',
+                'app1Title': 'EGRA/EGMA DataVizir',
+                'app1Desc': 'Analyze results from EGRA (Early Grade Reading Assessment) and EGMA (Early Grade Mathematics Assessment) with interactive visualizations and detailed statistics.',
+                'app1Button': 'Access Application →',
+                'app2Title': 'PupilCard DataVizir',
+                'app2Desc': 'Manage and analyze student records with a comprehensive system for tracking individual performance and generating personalized reports.',
+                'app2Button': 'Access Application →',
+                'app3Title': 'Contextual DataVizir (EduInsight)',
+                'app3Desc': 'Explore the impact of contextual factors (school environment, language, gender, socio-economic status) on student performance with in-depth analyses.',
+                'app3Button': 'Access Application →',
+                'section2Title': '🚀 Tangy Form Generators',
+                'app4Title': 'Tangy Form EGRA/EGMA Generator',
+                'app4Desc': 'Quickly create custom EGRA and EGMA assessment forms for Tangy. Generate standardized assessments tailored to your context with direct export to the Tangy platform.',
+                'app4Button': 'Create EGRA/EGMA Forms →',
+                'app5Title': 'Tangy Form Questionnaires/OBS',
+                'app5Desc': 'Develop contextual questionnaires and observation grids for Tangy. Perfect for creating data collection tools that complement academic assessments.',
+                'app5Button': 'Create Questionnaires →',
+                /* NEW ENGLISH TRANSLATIONS */
+                'section3Title': '🛠️ Advanced Data Utilities',
+                'app6Title': 'Stata/SPSS to Excel Converter',
+                'app6Desc': "Convert your Stata (.dta) and SPSS (.sav) files to Excel (.xlsx) while preserving all metadata and labels. Includes enriched export with statistics and automatic cleaning.",
+                'app6Button': "Access Converter →",
+                'app7Title': 'Tangerine to Stata Label Generator',
+                'app7Desc': "Transform Tangerine metadata into Stata label commands (.do). Modern interface to automatically generate variable and value labels.",
+                'app7Button': "Generate Do-files →",
+                // --- ADDED DATAVIZIR SAMPLE HERE ---
+                'section8Title': '📊 Sample Data Analysis Applications',
+                'app8Title': 'Datavizir Sample',
+                'app8Desc': "The reference solution for sampling and analysis of school assessments (EGRA/EGMA). Combining statistical rigor (PPS, weights) and ease of use to transform your raw data into actionable reports.",
+                'app8Button': 'Access Application →',
+
+                /* END NEW TRANSLATIONS */
+                'badgeNew': 'NEW',
+                'footerCredits': "© 2024-2025 Datavizir Analytics.",
+                'footerDesign': "Designed by",
+                'footerManaged': "Managed by",
+                'footerContact': 'Contact',
+                'footerDoc': 'Documentation',
+                'footerAPI': 'API'
+            }
+        };
+
+        // Fonction pour changer la langue
+        function changeLanguage(lang) {
+            if (!['fr', 'en'].includes(lang)) lang = 'fr'; // Langue par défaut
+
+            // Mettre à jour le texte
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Mettre à jour le titre de la page
+            if (lang === 'en') {
+                document.title = 'DataVizir Platform - Educational Data Analytics';
+            } else {
+                document.title = 'DataVizir Platform - Analyse de Données Éducatives';
+            }
+
+            // Mettre à jour la balise 'lang' du HTML
+            document.documentElement.lang = lang;
+
+            // Gérer la classe active sur les boutons
+            document.getElementById('lang-fr').classList.toggle('active', lang === 'fr');
+            document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+            
+            // Stocker la préférence
+            try {
+                localStorage.setItem('datavizir-lang', lang);
+            } catch (e) {
+                console.warn('Could not save language preference.');
+            }
+        }
+
+        // Au chargement de la page, vérifier la langue préférée
+        document.addEventListener('DOMContentLoaded', () => {
+            let preferredLang = 'fr'; // Défaut
+            try {
+                const storedLang = localStorage.getItem('datavizir-lang');
+                if (storedLang === 'en') {
+                    preferredLang = 'en';
+                }
+            } catch (e) {
+                // localStorage peut être désactivé
+            }
+            
+            changeLanguage(preferredLang);
+        });
+
+    </script>
+</body>
+</html>

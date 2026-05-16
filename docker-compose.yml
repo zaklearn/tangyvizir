@@ -1,0 +1,131 @@
+services:
+
+  # ── NGINX REVERSE PROXY ──────────────────────────────────────────────────────
+  nginx:
+    build: ./nginx
+    container_name: nginx_proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf:/etc/nginx/conf.d
+      - ./nginx/html:/var/www/streamlit
+      - ./certbot/www:/var/www/certbot
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - tangyvizir-network
+
+  # ── TANGY LOCATION EXTRACTOR (FastAPI + Angular) ─────────────────────────────
+  tangy_location_extractor:
+    build: ./tangy_location_extractor
+    container_name: tangy_location_extractor
+    expose:
+      - "8001"
+    env_file: ./tangy_location_extractor/.env
+    restart: unless-stopped
+    networks:
+      - tangyvizir-network
+
+  # ── DATAVIZIR APPS (Streamlit) ───────────────────────────────────────────────
+  egra_app:
+    build: ./datavizir_egra_egma
+    container_name: egra_app
+    expose:
+      - "8501"
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - tangyvizir-network
+    volumes:
+      - ./data/egra:/app/data
+
+  pupilcard_app:
+    build: ./datavizir_pupilcard
+    container_name: pupilcard_app
+    expose:
+      - "8501"
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - tangyvizir-network
+    volumes:
+      - ./data/pupilcard:/app/data
+
+  contextual_app:
+    build: ./datavizir_contextual
+    container_name: contextual_app
+    expose:
+      - "8501"
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - tangyvizir-network
+    volumes:
+      - ./data/contextual:/app/data
+
+  tangy_egra_app:
+    build: ./datavizir_tangy_egraegma
+    container_name: tangy_egra_app
+    expose:
+      - "8501"
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - tangyvizir-network
+    volumes:
+      - ./data/tangy_egra:/app/data
+
+  tangy_qobs_app:
+    build: ./datavizir_tangy_qobs
+    container_name: tangy_qobs_app
+    expose:
+      - "8501"
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - tangyvizir-network
+    volumes:
+      - ./data/tangy_qobs:/app/data
+
+  datavizir_sample_app:
+    build: ./datavizir_sample
+    container_name: datavizir_sample_app
+    expose:
+      - "8501"
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - tangyvizir-network
+    volumes:
+      - ./data/datavizir_sample:/app/data
+
+  stata_spss_app:
+    build: ./stata_spss_to_excel
+    container_name: stata_spss_app
+    expose:
+      - "8501"
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - tangyvizir-network
+    volumes:
+      - ./data/converter:/app/data
+
+  dofile_tangerine_app:
+    build: ./generator_dofile_metadata
+    container_name: dofile_tangerine_app
+    expose:
+      - "5000"
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - tangyvizir-network
+    volumes:
+      - ./data/generator_dofile:/app/data
+
+networks:
+  tangyvizir-network:
+    driver: bridge
+    name: tangyvizir-network

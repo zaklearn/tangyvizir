@@ -1,0 +1,65 @@
+:host {
+  display: block;
+  background: #fff;
+  border-top: 4px solid #e87722;
+  border-radius: 0 0 4px 4px;
+}
+
+.tle-consent__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #4a4a4a;
+}
+
+.tle-consent__title-icon {
+  color: #e87722;
+  flex-shrink: 0;
+}
+
+.tle-consent__body {
+  padding-top: 0.5rem;
+}
+
+.tle-consent__text {
+  margin: 0 0 1rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+.tle-consent__checkbox {
+  --mdc-checkbox-selected-checkmark-color: #fff;
+  --mdc-checkbox-selected-focus-icon-color: #e87722;
+  --mdc-checkbox-selected-hover-icon-color: #e87722;
+  --mdc-checkbox-selected-pressed-icon-color: #e87722;
+  --mdc-checkbox-selected-icon-color: #e87722;
+  --mdc-checkbox-selected-focus-state-layer-color: #e87722;
+  --mdc-checkbox-selected-hover-state-layer-color: #e87722;
+  --mdc-checkbox-selected-pressed-state-layer-color: #e87722;
+  --mdc-checkbox-unselected-focus-icon-color: #4a4a4a;
+  --mdc-checkbox-unselected-hover-icon-color: #4a4a4a;
+  --mdc-checkbox-unselected-icon-color: #4a4a4a;
+  --mdc-checkbox-unselected-pressed-icon-color: #4a4a4a;
+}
+
+.tle-consent__actions {
+  padding: 0.5rem 0 0;
+  gap: 0.5rem;
+}
+
+.tle-btn-accent {
+  color: #4a4a4a;
+}
+
+.tle-btn-proceed {
+  background-color: #e87722 !important;
+  color: #fff !important;
+}
+
+.tle-btn-proceed:disabled {
+  background-color: rgba(232, 119, 34, 0.35) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}

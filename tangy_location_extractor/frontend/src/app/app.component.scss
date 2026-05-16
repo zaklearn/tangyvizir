@@ -1,0 +1,131 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fafafa;
+}
+
+.app-toolbar {
+  background: #e87722 !important;
+  color: #fff !important;
+  padding-inline: 1rem;
+  flex-shrink: 0;
+}
+
+.app-toolbar .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.app-toolbar__brand {
+  margin-inline-end: 0.5rem;
+}
+
+.app-toolbar__title {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.app-toolbar__spacer {
+  flex: 1 1 auto;
+}
+
+.app-toolbar__lang {
+  width: 8.5rem;
+  margin-bottom: -0.5rem;
+}
+
+.app-toolbar__lang ::ng-deep .mat-mdc-text-field-wrapper {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.app-toolbar__lang ::ng-deep .mat-mdc-form-field-focus-overlay {
+  background: transparent;
+}
+
+.app-toolbar__lang ::ng-deep .mdc-line-ripple::before,
+.app-toolbar__lang ::ng-deep .mdc-line-ripple::after {
+  border-bottom-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.app-toolbar__lang ::ng-deep .mat-mdc-select-value,
+.app-toolbar__lang ::ng-deep .mat-mdc-floating-label,
+.app-toolbar__lang ::ng-deep .mat-mdc-select-arrow {
+  color: #fff !important;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  padding: 1.25rem 1rem;
+}
+
+.app-main__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.app-footer {
+  flex-shrink: 0;
+  padding: 0.75rem 1rem;
+  background: #f0f0f0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.app-footer__text {
+  margin: 0;
+  max-width: 1400px;
+  margin-inline: auto;
+  font-size: 0.8rem;
+  color: #4a4a4a;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.app-footer__link {
+  color: #e87722;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.app-footer__link:hover {
+  color: #c25e00;
+}
+
+.app-main[dir='rtl'] .app-footer__text {
+  direction: rtl;
+}
+
+.app-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  background: #ffebee;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+.app-error mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+}
+
+.app-error p {
+  margin: 0 0 1rem 0;
+  color: #c62828;
+  font-size: 1.1rem;
+}
+
+::ng-deep .snack-error {
+  background: #c62828;
+  color: #fff;
+}

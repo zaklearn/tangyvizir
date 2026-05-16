@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Make index.cgi executable
+AddHandler cgi-script .cgi
+Options +ExecCGI
+
+# Set index.cgi as default
+DirectoryIndex index.cgi
+
+# Route everything to Flask app
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.cgi/$1 [QSA,L]

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataVizir Platform - Educational Data Analytics</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+        
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            flex-grow: 1;
+        }
+        
+        .welcome-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .welcome-section h2 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .welcome-section p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .app-section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section-title::before {
+            content: '▸';
+            font-size: 1.5rem;
+        }
+        
+        .app-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .app-card h3 {
+            color: #333;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .app-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .app-card a {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .app-card a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .badge.new {
+            background: #ef4444;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .subtitle { font-size: 1rem; }
+            .welcome-section { padding: 1.5rem; }
+            .apps-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🎯 DataVizir Platform</h1>
+            <p class="subtitle">Plateforme Intégrée d'Analyse de Données Éducatives</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h2>Bienvenue sur DataVizir</h2>
+            <p>
+                <strong>DataVizir</strong> est une plateforme complète dédiée à l'analyse et la visualisation 
+                des données éducatives. Notre suite d'outils vous permet d'analyser les performances des élèves, 
+                de générer des évaluations standardisées et de comprendre les facteurs contextuels influençant 
+                l'apprentissage.
+            </p>
+            <p>
+                Que vous soyez enseignant, chercheur en éducation, ou décideur politique, nos outils vous 
+                aident à prendre des décisions éclairées basées sur des données probantes.
+            </p>
+        </div>
+
+        <div class="app-section">
+            <h2 class="section-title">📊 Applications d'Analyse de Données</h2>
+            <div class="apps-grid">
+                <div class="app-card">
+                    <h3>EGRA/EGMA DataVizir</h3>
+                    <p>
+                        Analysez les résultats des évaluations EGRA (Early Grade Reading Assessment) et 
+                        EGMA (Early Grade Mathematics Assessment) avec des visualisations interactives 
+                        et des statistiques détaillées.
+                    </p>
+                    <a href="/egra/">Accéder à l'application →</a>
+                </div>
+
+                <div class="app-card">
+                    <h3>PupilCard DataVizir</h3>
+                    <p>
+                        Gérez et analysez les fiches élèves avec un système complet de suivi des 
+                        performances individuelles et de génération de rapports personnalisés.
+                    </p>
+                    <a href="/pupilcard/">Accéder à l'application →</a>
+                </div>
+
+                <div class="app-card">
+                    <h3>Contextual DataVizir (EduInsight)</h3>
+                    <p>
+                        Explorez l'impact des facteurs contextuels (environnement scolaire, langue, 
+                        genre, statut socio-économique) sur les performances des élèves avec des 
+                        analyses approfondies.
+                    </p>
+                    <a href="/contextual/">Accéder à l'application →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="app-section">
+            <h2 class="section-title">🚀 Générateurs de Formulaires Tangy</h2>
+            <div class="apps-grid">
+                <div class="app-card">
+                    <h3>Tangy Form EGRA/EGMA Generator <span class="badge new">NOUVEAU</span></h3>
+                    <p>
+                        Créez rapidement des formulaires d'évaluation EGRA et EGMA personnalisés 
+                        pour Tangy. Générez des évaluations standardisées adaptées à votre contexte 
+                        avec export direct vers la plateforme Tangy.
+                    </p>
+                    <a href="/tangy-egra/">Créer des formulaires EGRA/EGMA →</a>
+                </div>
+
+                <div class="app-card">
+                    <h3>Tangy Form Questionnaires/OBS <span class="badge new">NOUVEAU</span></h3>
+                    <p>
+                        Développez des questionnaires contextuels et des grilles d'observation 
+                        pour Tangy. Parfait pour créer des outils de collecte de données 
+                        complémentaires aux évaluations académiques.
+                    </p>
+                    <a href="/tangy-qobs/">Créer des questionnaires →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 DataVizir Platform - Tous droits réservés</p>
+        <p>
+            <a href="mailto:support@hbnfactory.site">Contact Support</a> | 
+            <a href="/documentation">Documentation</a> | 
+            <a href="/api">API</a>
+        </p>
+    </footer>
+</body>
+</html>
