@@ -1,0 +1,15 @@
+flowchart TD
+    S["Document DOCX original"] --> UI["TangyVizir — interface adaptée"]
+    UI --> E["Extraction complète et inventaire"]
+    E --> A["Pilotage de l’analyse"]
+    A <-->|"Contenus et annotations"| IA["API IA"]
+    A --> M["Description structurée commune"]
+    M --> V{"Contenu et règles vérifiés ?"}
+    V -->|"Écart ou ambiguïté"| R["Révision dans TangyVizir"]
+    R --> M
+    V -->|"Oui"| G["Génération et contrôles techniques"]
+    REF["Références GitHub versionnées"] -.-> A
+    REF -.-> G
+    G --> D["Gabarit DOCX et prompt MD"]
+    G --> H["HTML TangyForm et ressources"]
+    H --> T["Import manuel et recette dans Tangerine"]
