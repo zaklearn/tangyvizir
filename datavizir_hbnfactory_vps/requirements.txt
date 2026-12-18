@@ -1,0 +1,19 @@
+# TangyVizir 1.0 : les 5 applications DataVizir, SANS IA.
+# Retirés exprès : torch, transformers (téléchargent GPT-2), anthropic, google-generativeai.
+# L'IA viendra dans une mise à jour ultérieure.
+streamlit
+pandas
+numpy
+scipy
+statsmodels
+matplotlib
+seaborn
+python-docx
+openpyxl
+xlsxwriter
+python-dotenv
+python-dateutil
+typing-extensions
+# Export des graphiques en image : kaleido 0.2.1 fonctionne sans navigateur Chrome, avec plotly 5.
+plotly==5.24.1
+kaleido==0.2.1

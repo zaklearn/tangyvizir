@@ -1,0 +1,91 @@
+========================================
+TANGY FORM GENERATOR V2.0 - CORRECTIFS
+========================================
+
+✅ 4 SCRIPTS PYTHON COMPLETS GÉNÉRÉS
+====================================
+
+1. extractor.py         → Extraction DOCX + XLSX
+2. app.py              → Interface Streamlit avec upload .xlsx
+3. templates.py        → Templates HTML avec support RTL
+4. generator_unified.py → Génération HTML avec RTL complet
+
++ requirements.txt     → Dépendances (incluant openpyxl)
+
+
+✅ CORRECTIFS APPLIQUÉS
+========================
+
+CORRECTIF 1 : Support Excel (.xlsx)
+- Upload de fichiers Excel accepté
+- Extraction automatique de grilles
+- Format compatible avec pipeline existant
+
+CORRECTIF 2 : RTL Complet Arabe
+- Attribut right-to-left dans <tangy-form-item>
+- style="direction: rtl;" dans tous les éléments
+- dir="rtl" retiré (ne fonctionnait pas)
+
+
+🚀 INSTALLATION
+===============
+
+pip install -r requirements.txt
+streamlit run app.py
+
+
+📦 FICHIERS À REMPLACER
+========================
+
+Dans votre projet, remplacer:
+  extractor.py
+  app.py
+  templates.py
+  generator_unified.py
+
+Installer nouvelle dépendance:
+  pip install openpyxl
+
+
+🧪 TEST RAPIDE
+===============
+
+1. Lancer app.py
+2. Uploader fichier EGRA .xlsx ou .docx
+3. Sélectionner langue arabe
+4. Générer HTML
+5. Vérifier présence de:
+   - right-to-left dans <tangy-form-item>
+   - style="direction: rtl;" partout
+
+
+✅ AUCUNE MODIFICATION AILLEURS
+================================
+
+Les scripts suivants restent INCHANGÉS:
+  - analyzer_v2.py
+  - claude_analyzer_v2.py
+  - gemini_analyzer_v2.py
+  - claude_prompt.txt
+  - gemini_prompt.txt
+  - test_system.py
+
+
+📁 DOCUMENTATION
+=================
+
+README.md                      → Documentation complète
+PLAN_CORRECTIFS_TECHNIQUE.md   → Détails techniques (référence)
+GUIDE_RAPIDE_CORRECTIFS.md     → Guide rapide (référence)
+GUIDE_VISUEL_LIGNES.md         → Modifications ligne par ligne (référence)
+
+
+🎯 C'EST PRÊT !
+===============
+
+Les 4 scripts sont complets avec tous les correctifs.
+Pas besoin de modifications manuelles.
+Copier-coller et c'est fini.
+
+
+========================================

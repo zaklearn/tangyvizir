@@ -1,0 +1,51 @@
+============================================
+VÉRIFICATION DES 4 SCRIPTS GÉNÉRÉS
+============================================
+
+✅ extractor.py (9.4K)
+----------------------
+- extract_docx() : ✓ Présent (original)
+- extract_xlsx() : ✓ AJOUTÉ (nouveau)
+- extract_excel_data_blocks() : ✓ AJOUTÉ
+- is_data_block_start() : ✓ AJOUTÉ
+- extract_block() : ✓ AJOUTÉ
+
+✅ app.py (14K)
+---------------
+- Import extract_xlsx : ✓ AJOUTÉ
+- Uploader type=['docx', 'xlsx'] : ✓ MODIFIÉ
+- Condition if .xlsx : ✓ AJOUTÉE
+- Reste identique : ✓
+
+✅ templates.py (2.7K)
+----------------------
+- FORM_WRAPPER : ✓ dir retiré
+- FORM_ITEM : ✓ {rtl_attr} ajouté
+- TIMED_GRID : ✓ dir retiré, {rtl_style} ajouté
+- RADIO_BUTTONS : ✓ {rtl_style} ajouté
+- CHECKBOX_GROUP : ✓ {rtl_style} ajouté
+- TANGY_BOX : ✓ {rtl_style} ajouté
+- INPUT_TEXT : ✓ {rtl_style} ajouté
+- INPUT_NUMBER : ✓ {rtl_style} ajouté
+- SELECT : ✓ {rtl_style} ajouté
+
+✅ generator_unified.py (43K)
+------------------------------
+- generate_html() : ✓ rtl_style/rtl_attr définis
+- demo_section : ✓ rtl_style ajouté
+- demo_item : ✓ rtl_attr ajouté
+- FORM_WRAPPER : ✓ dir retiré
+- generate_task_html() : ✓ signature modifiée
+- dispatcher : ✓ rtl_style propagé partout
+- generate_timed_grid() : ✓ rtl_style ajouté
+- generate_radio_questions() : ✓ rtl_style ajouté
+- generate_word_problems() : ✓ rtl_style ajouté
+- generate_listening_comprehension() : ✓ rtl_style ajouté
+- generate_passage_reading() : ✓ rtl_style ajouté
+- generate_observation_checklist() : ✓ rtl_style ajouté
+
+============================================
+STATUT : TOUS LES CORRECTIFS APPLIQUÉS ✅
+============================================
+
+Les 4 scripts sont prêts à être utilisés.

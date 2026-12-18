@@ -1,0 +1,71 @@
+# TangyVizir 1.0 : 5 applications DataVizir (Streamlit), sans IA, sur https://tangyvizir.hbnfactory.cloud
+# Traefik (hbn-core-proxy) remplace le Nginx d'origine. Aucun port publié.
+name: hbn-tangyvizir
+services:
+  tangyvizir:
+    build: .
+    image: tangyvizir:1.0.0-1c46985
+    container_name: tangyvizir
+    restart: unless-stopped
+    init: true
+    # Pas en lecture seule : les applications écrivent dans leur dossier (journaux, rapports), comme à l'origine.
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      - TZ=Africa/Casablanca
+    mem_limit: 1g
+    memswap_limit: 1500m
+    networks: [proxy]
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=hbn-proxy"
+      - "traefik.http.routers.tv-accueil.rule=Host(`tangyvizir.hbnfactory.cloud`)"
+      - "traefik.http.routers.tv-accueil.entrypoints=websecure"
+      - "traefik.http.routers.tv-accueil.tls=true"
+      - "traefik.http.routers.tv-accueil.tls.certresolver=le"
+      - "traefik.http.routers.tv-accueil.middlewares=hbn-secure-headers@file"
+      - "traefik.http.routers.tv-accueil.service=tv-accueil"
+      - "traefik.http.services.tv-accueil.loadbalancer.server.port=8500"
+      - "traefik.http.routers.tv-accueil.priority=1"
+      - "traefik.http.routers.tv-egra.rule=Host(`tangyvizir.hbnfactory.cloud`) && (Path(`/egra`) || PathPrefix(`/egra/`))"
+      - "traefik.http.routers.tv-egra.entrypoints=websecure"
+      - "traefik.http.routers.tv-egra.tls=true"
+      - "traefik.http.routers.tv-egra.tls.certresolver=le"
+      - "traefik.http.routers.tv-egra.middlewares=hbn-secure-headers@file"
+      - "traefik.http.routers.tv-egra.service=tv-egra"
+      - "traefik.http.services.tv-egra.loadbalancer.server.port=8501"
+      - "traefik.http.routers.tv-pupilcard.rule=Host(`tangyvizir.hbnfactory.cloud`) && (Path(`/pupilcard`) || PathPrefix(`/pupilcard/`))"
+      - "traefik.http.routers.tv-pupilcard.entrypoints=websecure"
+      - "traefik.http.routers.tv-pupilcard.tls=true"
+      - "traefik.http.routers.tv-pupilcard.tls.certresolver=le"
+      - "traefik.http.routers.tv-pupilcard.middlewares=hbn-secure-headers@file"
+      - "traefik.http.routers.tv-pupilcard.service=tv-pupilcard"
+      - "traefik.http.services.tv-pupilcard.loadbalancer.server.port=8502"
+      - "traefik.http.routers.tv-contextual.rule=Host(`tangyvizir.hbnfactory.cloud`) && (Path(`/contextual`) || PathPrefix(`/contextual/`))"
+      - "traefik.http.routers.tv-contextual.entrypoints=websecure"
+      - "traefik.http.routers.tv-contextual.tls=true"
+      - "traefik.http.routers.tv-contextual.tls.certresolver=le"
+      - "traefik.http.routers.tv-contextual.middlewares=hbn-secure-headers@file"
+      - "traefik.http.routers.tv-contextual.service=tv-contextual"
+      - "traefik.http.services.tv-contextual.loadbalancer.server.port=8503"
+      - "traefik.http.routers.tv-tangyegra.rule=Host(`tangyvizir.hbnfactory.cloud`) && (Path(`/tangy-egra`) || PathPrefix(`/tangy-egra/`))"
+      - "traefik.http.routers.tv-tangyegra.entrypoints=websecure"
+      - "traefik.http.routers.tv-tangyegra.tls=true"
+      - "traefik.http.routers.tv-tangyegra.tls.certresolver=le"
+      - "traefik.http.routers.tv-tangyegra.middlewares=hbn-secure-headers@file"
+      - "traefik.http.routers.tv-tangyegra.service=tv-tangyegra"
+      - "traefik.http.services.tv-tangyegra.loadbalancer.server.port=8504"
+      - "traefik.http.routers.tv-tangyqobs.rule=Host(`tangyvizir.hbnfactory.cloud`) && (Path(`/tangy_qobs_app`) || PathPrefix(`/tangy_qobs_app/`))"
+      - "traefik.http.routers.tv-tangyqobs.entrypoints=websecure"
+      - "traefik.http.routers.tv-tangyqobs.tls=true"
+      - "traefik.http.routers.tv-tangyqobs.tls.certresolver=le"
+      - "traefik.http.routers.tv-tangyqobs.middlewares=hbn-secure-headers@file"
+      - "traefik.http.routers.tv-tangyqobs.service=tv-tangyqobs"
+      - "traefik.http.services.tv-tangyqobs.loadbalancer.server.port=8505"
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+networks:
+  proxy:
+    name: hbn-proxy
+    external: true
